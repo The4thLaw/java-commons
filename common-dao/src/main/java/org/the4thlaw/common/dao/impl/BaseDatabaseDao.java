@@ -32,6 +32,14 @@ public abstract class BaseDatabaseDao implements IDatabaseDao {
 	private final EntityManager entityManager;
 	private final JdbcTemplate jdbcTemplate;
 
+	/**
+	 * Default constructor.
+	 * @param schemaVersionTable The name of the Flyway table holding the schema version.
+	 * @param entityTables The names of the entity tables. Entity tables have an auto-incrementing ID.
+	 * @param nonEntityTables The names of the non-entity tables, such as join tables.
+	 * @param entityManager The entity manager.
+	 * @param dataSource The data source.
+	 */
 	protected BaseDatabaseDao(String schemaVersionTable, String[] entityTables, String[] nonEntityTables,
 			EntityManager entityManager, DataSource dataSource) {
 		this.schemaVersionTable = schemaVersionTable;

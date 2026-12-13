@@ -35,7 +35,7 @@ public interface IDatabaseDao {
 
 	/**
 	 * Gets the row counts for all entity tables.
-	 * @return
+	 * @return The row count per entity table.
 	 */
 	Map<String, Long> getEntityTableCounts();
 
