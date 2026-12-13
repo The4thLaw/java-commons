@@ -214,6 +214,22 @@ public class H2LocalUpgrader {
 	}
 
 	/**
+	 * Gets the version of H2 that is active in the default classpath.
+	 * <p>
+	 * Uses reflection to make sure that we don't get an inlined constant from the compiler.
+	 * </p>
+	 */
+	public static int getClasspathH2Version() {
+		try {
+			return Class.forName("org.h2.engine.Constants")
+					.getField("BUILD_ID")
+					.getInt(null);
+		} catch (Exception e) {
+			throw new IllegalStateException("Failed to detect the H2 version from the classpath", e);
+		}
+	}
+
+	/**
 	 * Loads the specified version of H2 in a separate class loader.
 	 *
 	 * @param version the version to load
@@ -224,7 +240,7 @@ public class H2LocalUpgrader {
 	private java.sql.Driver loadH2(int version) throws IOException, ReflectiveOperationException {
 		String prefix;
 		if (version >= 201) {
-			if ((version & 1) != 0 || version > Constants.BUILD_ID) {
+			if ((version & 1) != 0 || version > getClasspathH2Version()) {
 				throw new IllegalArgumentException("version=" + version + ", must be between 201 and " + Constants.BUILD_ID);
 			}
 			int major = version / 100;

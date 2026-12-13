@@ -24,7 +24,9 @@ public enum CommonErrorCode implements ErrorCode {
 	/** Generic I/O operation error. */
 	IO_GENERIC_ERROR(20000),
 	/** There was an issue during a file compression. */
-	IO_COMPRESSION_ERROR(20001);
+	IO_COMPRESSION_ERROR(20001),
+	/** The H2 version cannot be found. */
+	H2_VERSION_UNKNOWN(30000);
 
 	private final int numericCode;
 

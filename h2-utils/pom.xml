@@ -26,6 +26,10 @@
 			<artifactId>h2</artifactId>
 			<scope>provided</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.the4thlaw</groupId>
+			<artifactId>common-model</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>

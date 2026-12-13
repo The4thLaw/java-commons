@@ -80,22 +80,6 @@ public class H2VersionManager {
 	}
 
 	/**
-	 * Gets the version of H2 that is active in the default classpath.
-	 * <p>
-	 * Uses reflection to make sure that we don't get an inlined constant from the compiler.
-	 * </p>
-	 */
-	public static int getClasspathH2Version() {
-		try {
-			return Class.forName("org.h2.engine.Constants")
-					.getField("BUILD_ID")
-					.getInt(null);
-		} catch (Exception e) {
-			throw new IllegalStateException("Failed to detect the H2 version from the classpath", e);
-		}
-	}
-
-	/**
 	 * Migrates the database provided in URL if needed.
 	 * 
 	 * @param isNewDatabase {@code true} if we're dealing with a fresh database (will just write the version file).
@@ -109,7 +93,7 @@ public class H2VersionManager {
 			LOGGER.debug("Checking if the database's H2 version must be migrated");
 			int version = getCurrentVersion();
 
-			if (version != getClasspathH2Version()) {
+			if (version != H2LocalUpgrader.getClasspathH2Version()) {
 				LOGGER.info("Migrating the H2 database from {} to {}", version, Constants.BUILD_ID);
 				Properties dbMigProps = new Properties();
 				dbMigProps.setProperty("user", dbUser);
@@ -123,7 +107,8 @@ public class H2VersionManager {
 
 		// Always write the current H2 version, as long as the migration succeeded
 		try {
-			Files.write(databaseVersionFile, String.valueOf(getClasspathH2Version()).getBytes(StandardCharsets.UTF_8));
+			Files.write(databaseVersionFile, String.valueOf(H2LocalUpgrader.getClasspathH2Version())
+					.getBytes(StandardCharsets.UTF_8));
 		} catch (IOException e) {
 			throw new H2MigrationException("Failed to write the database version file at " + databaseVersionFile, e);
 		}
