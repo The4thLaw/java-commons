@@ -225,7 +225,7 @@ public class H2LocalUpgrader {
 		String prefix;
 		if (version >= 201) {
 			if ((version & 1) != 0 || version > Constants.BUILD_ID) {
-				throw new IllegalArgumentException("version=" + version);
+				throw new IllegalArgumentException("version=" + version + ", must be between 201 and " + Constants.BUILD_ID);
 			}
 			int major = version / 100;
             int minor = version / 10 % 10;
