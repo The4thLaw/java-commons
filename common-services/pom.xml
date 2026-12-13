@@ -44,6 +44,11 @@
         </dependency>
 
 		<dependency>
+			<groupId>de.androidpit</groupId>
+			<artifactId>color-thief</artifactId>
+		</dependency>
+
+		<dependency>
 			<groupId>net.java.dev.stax-utils</groupId>
 			<artifactId>stax-utils</artifactId>
 		</dependency>
