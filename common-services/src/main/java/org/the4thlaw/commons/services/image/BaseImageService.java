@@ -19,7 +19,7 @@ public abstract class BaseImageService {
     private static final int CT_QUALITY = 1;
     private static final int CT_NUM_COLORS = 5;
 
-    private static BufferedImage loadImage(Path imagePath) {
+    protected static BufferedImage loadImage(Path imagePath) {
         try {
             return ImageIO.read(imagePath.toFile());
         } catch (IOException e) {
