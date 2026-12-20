@@ -1,0 +1,20 @@
+FROM docker.io/eclipse-temurin:17-jdk
+
+RUN apt update
+RUN apt install -y fish git libxi6 libxrender1 libxtst6
+RUN chsh -s /usr/bin/fish ubuntu
+USER ubuntu
+RUN fish -c '\
+		curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | \
+		source && fisher install jorgebucaran/fisher \
+	'
+RUN fish -c 'fisher install IlanCosman/tide@v6'
+RUN fish -c '\
+		tide configure --auto --style=Rainbow --prompt_colors="True color" --show_time=No\
+		--rainbow_prompt_separators=Slanted --powerline_prompt_heads=Sharp --powerline_prompt_tails=Round\
+		--powerline_prompt_style="Two lines, character and frame" --prompt_connection=Disconnected\
+		--powerline_right_prompt_frame=No --prompt_connection_andor_frame_color=Light\
+		--prompt_spacing=Sparse --icons="Few icons" --transient=No\
+	'
+
+CMD ["tail", "-f", "/dev/null"]

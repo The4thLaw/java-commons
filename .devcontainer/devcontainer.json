@@ -1,0 +1,24 @@
+{
+  "name": "Java 17",
+  "build": {
+    "dockerfile": "Containerfile"
+  },
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": true,
+  "runArgs": ["--name", "java-commons_devcontainer"],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Infra
+        "ms-azuretools.vscode-containers",
+        // Backend
+        "DotJoshJohnson.xml",
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "redhat.vscode-xml",
+        // Linting
+        "EditorConfig.EditorConfig",
+      ]
+    }
+  }
+}
